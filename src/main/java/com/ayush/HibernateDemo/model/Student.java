@@ -1,5 +1,7 @@
 package com.ayush.HibernateDemo.model;
 
+import com.ayush.HibernateDemo.enums.StudentStatus;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -22,7 +24,20 @@ public class Student {
             updatable = true)       //Can participate in UPDATE statements
     private String email;
 
+    @Enumerated(EnumType.STRING)
+    private StudentStatus status;
+
+    @Transient      //Don't make a column in the database for this field.
+    private String displayName;
+
     private int age;
+
+    @JsonProperty("isMonitor")      //name of JSON property that maps to the isMonitor field
+    @Convert(converter = BooleanToStringConverter.class)
+    private Boolean isMonitor;
+
+    @Embedded   //Include the fields of Address class inside the db table of this entity.
+    private Address address;
 
     public Long getId() {
         return id;
@@ -54,5 +69,37 @@ public class Student {
 
     public void setAge(int age) {
         this.age = age;
+    }
+
+    public StudentStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(StudentStatus status) {
+        this.status = status;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public Boolean getMonitor() {
+        return isMonitor;
+    }
+
+    public void setMonitor(Boolean monitor) {
+        isMonitor = monitor;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
     }
 }

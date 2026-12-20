@@ -1,5 +1,6 @@
 package com.ayush.HibernateDemo.repository;
 
+import com.ayush.HibernateDemo.enums.StudentStatus;
 import com.ayush.HibernateDemo.model.Student;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -13,6 +14,8 @@ public class StudentRepository {
 
     //create
     public void save(Student student){
+
+        student.setStatus(StudentStatus.ACTIVE);
         entityManager.persist(student);
     }
 
@@ -23,6 +26,7 @@ public class StudentRepository {
 
     //delete
     public void remove(Student student){
+        student.setStatus(StudentStatus.DELETED);
         entityManager.remove(student);
     }
 }
