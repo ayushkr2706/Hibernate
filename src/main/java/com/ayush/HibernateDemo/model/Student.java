@@ -4,6 +4,8 @@ import com.ayush.HibernateDemo.enums.StudentStatus;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
+import java.util.Set;
+
 @Entity
 @Table(name = "students")
 public class Student {
@@ -38,6 +40,13 @@ public class Student {
 
     @Embedded   //Include the fields of Address class inside the db table of this entity.
     private Address address;
+
+    @ElementCollection
+    @CollectionTable(
+            name = "student_skills",
+            joinColumns = @JoinColumn(name = "student_id")
+    )
+    private Set<String> skills;
 
     public Long getId() {
         return id;
@@ -101,5 +110,13 @@ public class Student {
 
     public void setAddress(Address address) {
         this.address = address;
+    }
+
+    public Set<String> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(Set<String> skills) {
+        this.skills = skills;
     }
 }
