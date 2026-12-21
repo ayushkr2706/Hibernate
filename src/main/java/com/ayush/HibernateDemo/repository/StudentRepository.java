@@ -14,13 +14,16 @@ public class StudentRepository {
 
     //create
     public void save(Student student){
-
+        //Inside one method, One Persistence Context and One Entity Manager reference is there.
         student.setStatus(StudentStatus.ACTIVE);
         entityManager.persist(student);
     }
 
     //read
     public Student findById(Long id){
+
+        //Here when the method changes, then different Persistence Context and different Entity Manager reference will be there.
+        //This is called a Transaction.
         return entityManager.find(Student.class, id);
     }
 
